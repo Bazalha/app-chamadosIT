@@ -1,0 +1,136 @@
+.login-content {
+  --background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 40px 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 36px;
+
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+
+    ion-icon {
+      font-size: 36px;
+      color: #fff;
+    }
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+}
+
+.input-item {
+  --background: rgba(255, 255, 255, 0.06);
+  --border-radius: 14px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 56px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  transition: border-color 0.3s ease;
+
+  &:focus-within {
+    border-color: #667eea;
+  }
+
+  .input-icon {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 20px;
+    margin-right: 8px;
+  }
+
+  ion-input {
+    --color: #fff;
+    --placeholder-color: rgba(255, 255, 255, 0.3);
+    font-size: 0.95rem;
+  }
+}
+
+.error-text {
+  display: block;
+  text-align: center;
+  margin-bottom: 8px;
+  animation: shake 0.4s ease;
+
+  p {
+    font-size: 0.85rem;
+    margin: 0;
+    padding: 10px;
+    background: rgba(235, 68, 90, 0.15);
+    border-radius: 10px;
+    border: 1px solid rgba(235, 68, 90, 0.3);
+  }
+}
+
+.login-btn {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --border-radius: 14px;
+  --box-shadow: 0 6px 25px rgba(102, 126, 234, 0.35);
+  margin-top: 24px;
+  height: 52px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 32px;
+
+  p {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.75rem;
+    margin: 0;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}

@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="'/detalhe-chamado/' + chamado?.id" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content" [fullscreen]="true">
+  @if (chamado) {
+    <div class="form-wrapper">
+      <div class="form-card">
+        <div class="section-title">
+          <h2>{{ chamado.titulo }}</h2>
+          <p>Chamado #{{ chamado.id }} — {{ chamado.solicitante }}</p>
+        </div>
+
+        <div class="current-status">
+          <span class="label">Status Atual:</span>
+          <ion-badge [color]="getStatusColor(chamado.status)" class="status-badge">
+            {{ chamado.status }}
+          </ion-badge>
+        </div>
+
+        <ion-item lines="none" class="form-item">
+          <ion-select
+            label="Novo Status"
+            labelPlacement="floating"
+            [(ngModel)]="novoStatus"
+            interface="action-sheet"
+            id="select-novo-status">
+            @for (s of statusList; track s) {
+              <ion-select-option [value]="s">{{ s }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="form-item">
+          <ion-textarea
+            label="Observação do Atendimento"
+            labelPlacement="floating"
+            [(ngModel)]="observacao"
+            placeholder="Descreva a atualização realizada..."
+            [autoGrow]="true"
+            rows="4"
+            id="input-observacao">
+          </ion-textarea>
+        </ion-item>
+
+        @if (mensagem) {
+          <ion-text [color]="mensagemTipo" class="msg-text">
+            <p>{{ mensagem }}</p>
+          </ion-text>
+        }
+
+        <ion-button
+          expand="block"
+          shape="round"
+          class="save-btn"
+          (click)="salvar()"
+          id="btn-salvar-status">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Salvar Atualização
+        </ion-button>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>Chamado não encontrado.</p>
+    </div>
+  }
+</ion-content>

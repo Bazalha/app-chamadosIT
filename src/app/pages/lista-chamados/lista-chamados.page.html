@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lista de Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content" [fullscreen]="true">
+  <div class="list-wrapper">
+    @if (chamados.length === 0) {
+      <div class="empty-state">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>Nenhum chamado cadastrado.</p>
+      </div>
+    } @else {
+      @for (chamado of chamados; track chamado.id) {
+        <div class="chamado-card" (click)="verDetalhes(chamado.id)">
+          <div class="card-header">
+            <span class="card-id">#{{ chamado.id }}</span>
+            <ion-badge [color]="getStatusColor(chamado.status)" class="status-badge">
+              {{ chamado.status }}
+            </ion-badge>
+          </div>
+          <h3 class="card-title">{{ chamado.titulo }}</h3>
+          <div class="card-info">
+            <span class="info-item">
+              <strong>Solicitante:</strong> {{ chamado.solicitante }}
+            </span>
+            <span class="info-item">
+              <strong>Técnico:</strong> {{ chamado.tecnicoResponsavel }}
+            </span>
+          </div>
+          <div class="card-footer">
+            <ion-chip [color]="getPrioridadeColor(chamado.prioridade)" class="priority-chip">
+              {{ chamado.prioridade }}
+            </ion-chip>
+            <ion-icon name="chevron-forward-outline" class="arrow-icon"></ion-icon>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,34 @@
+<ion-content class="menu-content" [fullscreen]="true">
+  <div class="menu-wrapper">
+    <div class="menu-header">
+      <h1>Menu Principal</h1>
+      <p class="welcome-text">Bem-vindo, <strong>{{ userName }}</strong></p>
+    </div>
+
+    <ion-grid>
+      <ion-row>
+        @for (item of menuItems; track item.rota) {
+          <ion-col size="6">
+            <div class="menu-card" (click)="navigateTo(item.rota)" [style.--card-accent]="item.cor">
+              <div class="card-icon-wrapper" [style.background]="'linear-gradient(135deg, ' + item.cor + ' 0%, ' + item.cor + '99 100%)'">
+                <ion-icon [name]="item.icone"></ion-icon>
+              </div>
+              <span class="card-title">{{ item.titulo }}</span>
+            </div>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      shape="round"
+      class="logout-btn"
+      (click)="sair()"
+      id="btn-sair">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Sair do Sistema
+    </ion-button>
+  </div>
+</ion-content>

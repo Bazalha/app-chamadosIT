@@ -1,0 +1,93 @@
+.custom-toolbar {
+  --background: linear-gradient(135deg, #302b63 0%, #24243e 100%);
+  --color: #fff;
+}
+
+.page-content {
+  --background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.form-wrapper {
+  padding: 16px;
+}
+
+.form-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 28px 20px;
+}
+
+.section-title {
+  margin-bottom: 24px;
+
+  h2 {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+}
+
+.form-item {
+  --background: rgba(255, 255, 255, 0.05);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 52px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  transition: border-color 0.3s ease;
+
+  &:focus-within {
+    border-color: #667eea;
+  }
+
+  ion-input, ion-textarea, ion-select {
+    --color: #fff;
+    --placeholder-color: rgba(255, 255, 255, 0.3);
+    font-size: 0.9rem;
+  }
+}
+
+.msg-text {
+  display: block;
+  text-align: center;
+  margin: 8px 0;
+
+  p {
+    font-size: 0.85rem;
+    margin: 0;
+    padding: 10px;
+    border-radius: 10px;
+  }
+}
+
+ion-text[color="success"] p {
+  background: rgba(67, 233, 123, 0.15);
+  border: 1px solid rgba(67, 233, 123, 0.3);
+}
+
+ion-text[color="danger"] p {
+  background: rgba(235, 68, 90, 0.15);
+  border: 1px solid rgba(235, 68, 90, 0.3);
+}
+
+.save-btn {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --border-radius: 14px;
+  --box-shadow: 0 6px 25px rgba(102, 126, 234, 0.35);
+  margin-top: 20px;
+  height: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+}

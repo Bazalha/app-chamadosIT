@@ -1,0 +1,110 @@
+.custom-toolbar {
+  --background: linear-gradient(135deg, #302b63 0%, #24243e 100%);
+  --color: #fff;
+}
+
+.page-content {
+  --background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.list-wrapper {
+  padding: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+
+  ion-icon {
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.2);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1rem;
+  }
+}
+
+.chamado-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover, &:active {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(102, 126, 234, 0.3);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .card-id {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .status-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .card-title {
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+
+  .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+
+    .info-item {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.8rem;
+
+      strong {
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .priority-chip {
+      --padding-start: 10px;
+      --padding-end: 10px;
+      height: 26px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .arrow-icon {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 20px;
+    }
+  }
+}

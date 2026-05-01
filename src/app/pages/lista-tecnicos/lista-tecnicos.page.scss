@@ -1,0 +1,123 @@
+.custom-toolbar {
+  --background: linear-gradient(135deg, #302b63 0%, #24243e 100%);
+  --color: #fff;
+}
+
+.page-content {
+  --background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.list-wrapper {
+  padding: 16px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+
+  ion-icon {
+    font-size: 64px;
+    color: rgba(255, 255, 255, 0.2);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1rem;
+  }
+}
+
+.tecnico-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+
+    &.inativo {
+      background: linear-gradient(135deg, #636363 0%, #3a3a3a 100%);
+    }
+  }
+
+  .card-info {
+    flex: 1;
+    min-width: 0;
+
+    h3 {
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .especialidade {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.78rem;
+    }
+  }
+
+  .status-badge {
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+    .contato {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.82rem;
+
+      ion-icon {
+        font-size: 16px;
+        color: #667eea;
+      }
+    }
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+
+    ion-button {
+      --border-radius: 10px;
+      font-size: 0.78rem;
+      height: 32px;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro de Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content" [fullscreen]="true">
+  <div class="form-wrapper">
+    <div class="form-card">
+      <div class="section-title">
+        <h2>Novo Técnico</h2>
+        <p>Cadastre um técnico responsável pelo atendimento.</p>
+      </div>
+
+      <ion-item lines="none" class="form-item">
+        <ion-input label="Nome Completo" labelPlacement="floating" type="text" [(ngModel)]="nome"
+          placeholder="Nome do técnico" id="input-nome-tecnico">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-select label="Especialidade" labelPlacement="floating" type="text" [(ngModel)]="especialidade"
+          placeholder="Ex: Hardware, Software, Redes..." id="input-especialidade">
+          <ion-select-option value="Hardware">Hardware</ion-select-option>
+          <ion-select-option value="Software">Software</ion-select-option>
+          <ion-select-option value="Redes">Redes</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-input label="Contato" labelPlacement="floating" type="tel" [(ngModel)]="contato"
+          placeholder="(XX) XXXXX-XXXX" id="input-contato">
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-select label="Situação" labelPlacement="floating" [(ngModel)]="situacao" interface="action-sheet"
+          id="select-situacao">
+          <ion-select-option value="Ativo">Ativo</ion-select-option>
+          <ion-select-option value="Inativo">Inativo</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      @if (mensagem) {
+      <ion-text [color]="mensagemTipo" class="msg-text">
+        <p>{{ mensagem }}</p>
+      </ion-text>
+      }
+
+      <ion-button expand="block" shape="round" class="save-btn" (click)="salvar()" id="btn-salvar-tecnico">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Cadastrar Técnico
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

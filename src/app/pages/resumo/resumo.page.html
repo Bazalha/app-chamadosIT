@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo dos Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content" [fullscreen]="true">
+  <div class="resumo-wrapper">
+    <!-- Total Card -->
+    <div class="total-card">
+      <div class="total-number">{{ totalChamados }}</div>
+      <div class="total-label">Total de Chamados</div>
+    </div>
+
+    <!-- Status Section -->
+    <div class="section-card">
+      <h3 class="section-title">Por Status</h3>
+      <div class="stats-grid">
+        @for (item of resumoStatus; track item.status) {
+          <div class="stat-item">
+            <div class="stat-icon" [style.background]="statusColors[item.status] + '22'" [style.color]="statusColors[item.status]">
+              <ion-icon [name]="statusIcons[item.status]"></ion-icon>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" [style.color]="statusColors[item.status]">{{ item.quantidade }}</span>
+              <span class="stat-label">{{ item.status }}</span>
+            </div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar" [style.width.%]="totalChamados > 0 ? (item.quantidade / totalChamados) * 100 : 0" [style.background]="statusColors[item.status]"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Priority Section -->
+    <div class="section-card">
+      <h3 class="section-title">Por Prioridade</h3>
+      <ion-grid>
+        <ion-row>
+          @for (item of resumoPrioridade; track item.prioridade) {
+            <ion-col size="6">
+              <div class="priority-card" [style.border-color]="prioridadeColors[item.prioridade] + '44'">
+                <div class="priority-icon">
+                  <ion-icon name="flag-outline" [style.color]="prioridadeColors[item.prioridade]"></ion-icon>
+                </div>
+                <div class="priority-value" [style.color]="prioridadeColors[item.prioridade]">{{ item.quantidade }}</div>
+                <div class="priority-label">{{ item.prioridade }}</div>
+              </div>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    </div>
+  </div>
+</ion-content>

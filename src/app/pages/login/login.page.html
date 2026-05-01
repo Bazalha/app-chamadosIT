@@ -1,0 +1,59 @@
+<ion-content class="login-content" [fullscreen]="true">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-circle">
+          <ion-icon name="log-in-outline"></ion-icon>
+        </div>
+        <h1>Chamados Técnicos</h1>
+        <p>Sistema de Controle de Chamados</p>
+      </div>
+
+      <div class="login-form">
+        <ion-item lines="none" class="input-item">
+          <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input
+            label="Usuário"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="usuario"
+            placeholder="Digite seu usuário"
+            id="input-usuario">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="input-item">
+          <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+          <ion-input
+            label="Senha"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="senha"
+            placeholder="Digite sua senha"
+            id="input-senha">
+          </ion-input>
+        </ion-item>
+
+        @if (erroMsg) {
+          <ion-text color="danger" class="error-text">
+            <p>{{ erroMsg }}</p>
+          </ion-text>
+        }
+
+        <ion-button
+          expand="block"
+          shape="round"
+          class="login-btn"
+          (click)="onLogin()"
+          id="btn-login">
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Entrar
+        </ion-button>
+      </div>
+
+      <div class="login-footer">
+        <p>Versão 1.0 — Desenvolvimento Mobile</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,144 @@
+.custom-toolbar {
+  --background: linear-gradient(135deg, #302b63 0%, #24243e 100%);
+  --color: #fff;
+}
+
+.page-content {
+  --background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.sobre-wrapper {
+  padding: 16px;
+}
+
+.about-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 28px 20px;
+  margin-bottom: 16px;
+
+  &.hero-card {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    border-color: rgba(102, 126, 234, 0.2);
+
+    .hero-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+
+      ion-icon {
+        font-size: 34px;
+        color: #fff;
+      }
+    }
+
+    .app-name {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .app-version {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+  }
+}
+
+.info-section {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(102, 126, 234, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    ion-icon {
+      font-size: 20px;
+      color: #667eea;
+    }
+  }
+
+  .info-content {
+    flex: 1;
+
+    h3 {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.82rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+}
+
+.tech-title {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-chip {
+  --background: rgba(102, 126, 234, 0.15);
+  --color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+
+  ion-icon {
+    color: #667eea;
+  }
+}
+
+.footer-text {
+  text-align: center;
+  margin-top: 16px;
+
+  p {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    margin: 0;
+  }
+}

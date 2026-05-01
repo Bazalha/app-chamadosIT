@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content" [fullscreen]="true">
+  <div class="sobre-wrapper">
+    <!-- App Info Card -->
+    <div class="about-card hero-card">
+      <div class="hero-icon">
+        <ion-icon name="rocket-outline"></ion-icon>
+      </div>
+      <h1 class="app-name">Chamados Técnicos</h1>
+      <p class="app-version">Versão 1.0.0</p>
+    </div>
+
+    <!-- Details Card -->
+    <div class="about-card">
+      <div class="info-section">
+        <div class="info-icon">
+          <ion-icon name="school-outline"></ion-icon>
+        </div>
+        <div class="info-content">
+          <h3>Disciplina</h3>
+          <p>Desenvolvimento para Dispositivos Móveis</p>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-icon">
+          <ion-icon name="heart-outline"></ion-icon>
+        </div>
+        <div class="info-content">
+          <h3>Desenvolvido por</h3>
+          <p>Victor Firmino Bazalha — Centro Universitário Claretiano</p>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-icon">
+          <ion-icon name="code-slash-outline"></ion-icon>
+        </div>
+        <div class="info-content">
+          <h3>Objetivo do Projeto</h3>
+          <p>Desenvolver um aplicativo mobile para controle de chamados técnicos, permitindo o cadastro, listagem, acompanhamento e atualização de chamados, utilizando arrays para armazenamento temporário dos dados, sem uso de banco de dados.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Technologies Card -->
+    <div class="about-card">
+      <h3 class="tech-title">Tecnologias Utilizadas</h3>
+      <div class="tech-grid">
+        @for (tech of tecnologias; track tech.nome) {
+          <ion-chip class="tech-chip">
+            <ion-icon [name]="tech.icone"></ion-icon>
+            {{ tech.nome }}
+          </ion-chip>
+        }
+      </div>
+    </div>
+
+    <div class="footer-text">
+      <p>© 2026 — Todos os direitos reservados</p>
+    </div>
+  </div>
+</ion-content>

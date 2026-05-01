@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Lista de Técnicos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-content" [fullscreen]="true">
+  <div class="list-wrapper">
+    @if (tecnicos.length === 0) {
+      <div class="empty-state">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>Nenhum técnico cadastrado.</p>
+      </div>
+    } @else {
+      @for (tecnico of tecnicos; track tecnico.id) {
+        <div class="tecnico-card">
+          <div class="card-header">
+            <div class="avatar" [class.inativo]="tecnico.situacao === 'Inativo'">
+              {{ tecnico.nome.charAt(0) }}
+            </div>
+            <div class="card-info">
+              <h3>{{ tecnico.nome }}</h3>
+              <span class="especialidade">{{ tecnico.especialidade }}</span>
+            </div>
+            <ion-badge [color]="tecnico.situacao === 'Ativo' ? 'success' : 'medium'" class="status-badge">
+              {{ tecnico.situacao }}
+            </ion-badge>
+          </div>
+          <div class="card-body">
+            <div class="contato">
+              <ion-icon name="call-outline"></ion-icon>
+              <span>{{ tecnico.contato }}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <ion-button
+              fill="outline"
+              color="danger"
+              size="small"
+              shape="round"
+              (click)="excluir(tecnico.id)"
+              [id]="'btn-excluir-tecnico-' + tecnico.id">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Excluir
+            </ion-button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</ion-content>
